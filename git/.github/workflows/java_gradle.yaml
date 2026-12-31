@@ -2,6 +2,7 @@ name: Java/Gradle CI
 
 # This file should be located in .github/workflows
 # must copy "checkstyle.xml" as well
+# must copy "jacoco.gradle" to the project root and apply it from build.gradle
 
 # https://docs.github.com/en/actions/guides/building-and-testing-java-with-gradle
 # https://github.com/dbelyaev/action-checkstyle
@@ -37,9 +38,12 @@ jobs:
     permissions:
       contents: read
       checks: write
+      pull-requests: write
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: set up JDK 17
         uses: actions/setup-java@v6
         with:
@@ -57,3 +61,14 @@ jobs:
         with:
             report_paths: '**/build/test-results/test/TEST-*.xml'
             detailed_summary: true
+      - name: Publish Coverage Report
+        uses: madrapps/jacoco-report@v1.8.0
+        if: (success() || failure()) && hashFiles('**/build/reports/jacoco/test/jacocoTestReport.xml') != ''
+        with:
+          paths: ${{ github.workspace }}/**/build/reports/jacoco/test/jacocoTestReport.xml
+          token: ${{ secrets.GITHUB_TOKEN }}
+          min-coverage-overall: 0
+          min-coverage-changed-files: 0
+          title: JaCoCo Coverage
+          update-comment: true
+          comment-type: both

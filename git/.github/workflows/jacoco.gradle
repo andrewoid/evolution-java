@@ -1,0 +1,21 @@
+plugins.withId('java') {
+    apply plugin: 'jacoco'
+
+    jacoco {
+        toolVersion = '0.8.16'
+    }
+
+    tasks.named('jacocoTestReport').configure { reportTask ->
+        reportTask.reports { reports ->
+            if (reports.xml.hasProperty('required')) {
+                reports.xml.required = true
+            } else {
+                reports.xml.enabled = true
+            }
+        }
+    }
+
+    tasks.named('test').configure {
+        finalizedBy tasks.named('jacocoTestReport')
+    }
+}

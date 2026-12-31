@@ -8,7 +8,11 @@ Create folder `.github/workflows`
 
 Add java_gradle.yaml to `.github/workflows`
 
-Add modified_google_checks.xml `.github/workflows`
+Add checkstyle.xml to `.github/workflows`
+
+Add jacoco.gradle to the project root
+
+Add `apply from: 'jacoco.gradle'` to `build.gradle`
 
 > git add .
 

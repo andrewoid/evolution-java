@@ -41,8 +41,17 @@ curl -o .github/workflows/java_gradle.yaml https://raw.githubusercontent.com/and
 # This file controls the style that gets checked by checkstyles.
 curl -o .github/workflows/checkstyle.xml https://raw.githubusercontent.com/andrewoid/evolution-java/main/git/.github/workflows/checkstyle.xml
 
+# This file measures unit test coverage.
+curl -o jacoco.gradle https://raw.githubusercontent.com/andrewoid/evolution-java/main/git/.github/workflows/jacoco.gradle
+
 # This file is a template for your PRs.
 curl -o .github/pull_request_template.md https://raw.githubusercontent.com/andrewoid/evolution-java/main/git/.github/pull_request_template.md
+```
+
+Add this line to `build.gradle` so the coverage report is generated:
+
+``` groovy
+apply from: 'jacoco.gradle'
 ```
 
 Here is
